@@ -1,0 +1,35 @@
+Riya Sharma
+riya.sharma@example.com | +91 98765 43210 | linkedin.com/in/riyasharma | github.com/riyasharma
+
+SUMMARY
+Final-year computer science student focused on backend engineering, APIs and databases.
+
+EDUCATION
+B.Tech in Computer Science, Vellore Institute of Technology, 2022 - 2026, CGPA 8.7/10
+Coursework: Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, OOP
+
+EXPERIENCE
+Backend Intern, Finlytics Pvt Ltd (May 2025 - Jul 2025)
+- Built REST APIs in Node.js and Express for a loan dashboard used by 12,000 users
+- Reduced p95 latency of the reports endpoint by 38% by adding Redis caching and PostgreSQL indexes
+- Wrote 140 unit tests with Jest, raising coverage from 52% to 81%
+- Containerised three services with Docker and set up GitHub Actions CI
+
+PROJECTS
+CampusCart - marketplace for students
+- Developed a full stack app with React, TypeScript and Node.js serving 800 monthly active users
+- Designed the PostgreSQL schema and implemented JWT auth with refresh tokens
+- Deployed on AWS EC2 behind Nginx with zero-downtime deploys
+StudySync - real-time study rooms
+- Implemented WebSockets rooms supporting 50 concurrent users per room
+- Optimized message fan-out, cutting server CPU usage by 25%
+
+SKILLS
+Languages: Java, Python, JavaScript, TypeScript, SQL
+Backend: Node.js, Express, REST APIs, PostgreSQL, Redis, MongoDB
+Tools: Git, Docker, Linux, Postman, Jest
+CS: Data Structures, Algorithms, DBMS, Operating Systems, Computer Networks, System Design
+
+ACHIEVEMENTS
+- Ranked 212 of 9,000+ in CodeChef Starters 140
+- Won 2nd place at Smart India Hackathon 2024 internal round among 60 teams

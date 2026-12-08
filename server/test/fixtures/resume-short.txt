@@ -1,0 +1,17 @@
+Arjun Mehta
+arjun.mehta@example.com | +91 91234 56789
+
+EDUCATION
+B.Tech in Computer Science, 2022 - 2026, CGPA 8.1/10
+
+PROJECTS
+Order service
+- Built a REST API in Java with PostgreSQL for 200 users
+- Added Redis caching to cut response time by 40%
+- Wrote unit tests with JUnit and set up Git workflows
+
+SKILLS
+Java, Python, SQL, PostgreSQL, Redis, Git, REST APIs, HTML, CSS, JavaScript
+
+ACHIEVEMENTS
+- Won second place in a college hackathon with 120 teams

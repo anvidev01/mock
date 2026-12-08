@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Mocklingo design tokens. Use these names; do not reach for Tailwind's
+   default palette (slate/indigo/violet/etc.) anywhere in the app.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Schibsted Grotesk", "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+
+  /* surfaces */
+  --color-paper: #F7F6F1;
+  --color-paper-2: #EDECE4;
+  --color-surface: #FFFFFF;    /* panels */
+  --color-line: #E1E0D6;
+  --color-line-2: #CBCBBE;
+
+  /* ink */
+  --color-ink: #10211A;
+  --color-ink-2: #3D4B44;
+  --color-ink-3: #59665F;
+  --color-ink-4: #9DA59F;
+
+  /* one accent, used sparingly: primary actions on marketing, live/recording state, focus */
+  --color-signal: #C2470F;   /* white text on it 5.0:1 */
+  --color-signal-2: #A93C0D;
+  --color-pine: #143D2E;       /* large brand surfaces */
+  --color-pine-2: #1D5240;
+  --color-mark: #D5F25A;       /* highlighter: marks the claim under question. Ink text on it only */
+  --color-mark-soft: #EEF9B8;
+  --color-signal-soft: #FBE9DF;
+
+  /* semantic */
+  --color-good: #2A7046;
+  --color-good-soft: #E3F0E7;
+  --color-warn: #8F5A0C;
+  --color-warn-soft: #F7ECD6;
+  --color-bad: #B4372A;
+  --color-bad-soft: #F6E1DD;
+  --color-info: #2C5A9E;
+  --color-info-soft: #E1E9F5;
+
+  /* dark room (live interview) */
+  --color-room: #0C1813;
+  --color-room-2: #142420;
+  --color-room-line: #243630;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  ::selection { background: var(--color-mark); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; border-radius: 3px; }
+  h1, h2 { font-family: var(--font-display); letter-spacing: -0.025em; }
+  h3, h4 { letter-spacing: -0.01em; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* highlighter stroke behind inline text */
+  .mark {
+    background: linear-gradient(var(--color-mark), var(--color-mark)) 0 88% / 100% 42% no-repeat;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  /* small section label: sentence case, quiet. Used sparingly. */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-ink-3);
+  }
+  /* uppercase mono kicker: marketing only, at most twice per page */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  /* diagonal hatch for "not assessed" / empty bars */
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(22,24,29,.08) 4px 5px);
+  }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-2) transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

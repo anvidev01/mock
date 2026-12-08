@@ -1,0 +1,120 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mocklingo: three visual directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=Archivo:wdth,wght@100..125,500..800&family=Atkinson+Hyperlegible:wght@400;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 system-ui,sans-serif}
+.a{--bg:#F6F4EF;--surface:#FFFDF9;--line:#DDD7CA;--text:#16181D;--muted:#575B64;--accent:#B8420C;--on:#FFFFFF;--acc:#A93C0D;--good:#2A7046;--bad:#A93226;--mark:#FBE5D8;}.b{--bg:#101714;--surface:#18221E;--line:#2C3A34;--text:#EAF0E8;--muted:#A3B3AA;--accent:#E9B44C;--on:#17130A;--acc:#E9B44C;--good:#86CB9C;--bad:#F09A8B;--mark:#3B331A;}.c{--bg:#FFFFFF;--surface:#FFFFFF;--line:#D4D4D0;--text:#0C0C0C;--muted:#505050;--accent:#0C0C0C;--on:#FFFFFF;--acc:#0B6B55;--good:#0B6B55;--bad:#B0261B;--mark:#FFE55C;}
+.b.light{--bg:#EEF2EC;--surface:#FBFDF9;--line:#CDD8CE;--text:#122019;--muted:#4B5D53;--accent:#E9B44C;--on:#17130A;--acc:#7A5200;--good:#1F6B40;--bad:#A3321F;--mark:#F8E9C4;}
+.dir{background:var(--bg);color:var(--text);padding:40px max(24px,calc(50% - 600px)) 56px;font-family:var(--ui)}
+.a{--ui:"IBM Plex Sans";--head:Newsreader;--mono:"IBM Plex Mono";--r:7px}
+.b{--ui:"Instrument Sans";--head:"Bricolage Grotesque";--mono:"Spline Sans Mono";--r:10px}
+.c{--ui:"Atkinson Hyperlegible";--head:Archivo;--mono:"Red Hat Mono";--r:0px;border-top:1px solid var(--line)}
+header{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:40px}
+h2{font-size:18px;font-weight:600} header p,.sub,.note,.who{color:var(--muted)} .fonts{font:12px/1.6 var(--mono);margin-top:6px}
+.sw{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:start;font-size:11px}
+.sw i{display:block;height:30px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:3px} .sw b{display:block;font-weight:500} .sw code{font-family:var(--mono);color:var(--muted)}
+.theme{margin-top:10px;font:500 12px var(--ui);background:none;color:var(--text);border:1px solid var(--muted);border-radius:5px;padding:5px 10px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}
+h1{font-family:var(--head);font-size:50px;line-height:1.06;letter-spacing:-.018em;text-wrap:balance}
+.a h1{font-weight:400} .b h1{font-weight:600} .c h1{font-weight:800;font-stretch:118%;font-size:44px;letter-spacing:-.025em}
+.lede{font-size:17px;margin-top:20px;color:var(--muted);max-width:46ch}
+.line{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+mark{background:var(--mark);color:var(--text);padding:1px 0;box-decoration-break:clone}
+.actions{margin-top:26px;display:flex;gap:22px;align-items:center}
+.btn{background:var(--accent);color:var(--on);padding:11px 18px;border-radius:var(--r);text-decoration:none;font-weight:600}
+.b .btn{border-radius:5px} .a .btn{border-radius:5px}
+.link{color:var(--text);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.c .panel{border-color:var(--text)}
+.bar-top{display:flex;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--line);font-size:13px}
+.c .bar-top{background:var(--text);color:var(--bg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px} .c .dot{background:var(--mark)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.turn{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:14px 18px} .who{font-size:12px;font-weight:500} .turn .who{padding-top:3px}
+.a .q p{font:400 20px/1.35 var(--head)} .b .q p{font-weight:600;font-size:16px} .b .q .who{color:var(--acc)} .c .q p{font-weight:700}
+.c .turn+.turn{border-top:1px solid var(--line)}
+.feedback{margin:6px 18px 18px;padding:10px 14px;background:var(--mark);font-size:14px;border-radius:var(--r)} .feedback b{margin-right:6px;color:var(--bad)}
+.dash{display:grid;grid-template-columns:.7fr 2fr 1fr;gap:16px;margin-top:32px} .dash>.panel{padding:16px 18px}
+.big{font-size:46px;line-height:1.2;font-weight:500} .a .big{font-family:var(--head)} .big small{font-size:15px;color:var(--muted)} .sub{font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px} caption{text-align:left;font-weight:600;font-size:13px;padding-bottom:6px}
+th{text-align:left;font-weight:400;padding:6px 0;white-space:nowrap} td{padding-left:14px} .bar{width:100%} .bar span{display:block;height:6px;background:var(--line)} .bar em{display:block;height:100%}
+.c .bar span{height:10px} .note{font-size:12px;white-space:nowrap}
+.next p:nth-child(2){font-size:17px;margin:8px 0 12px;line-height:1.35} .a .next p:nth-child(2){font:400 20px/1.3 var(--head)}
+@media(max-width:900px){header,.hero,.dash{grid-template-columns:minmax(0,1fr)} .sw{grid-template-columns:repeat(3,1fr)} h1,.c h1{font-size:34px} .note{display:none} th{white-space:normal} .turn{grid-template-columns:1fr;gap:2px}}
+</style></head><body><main>
+<section class="dir a" id="a">
+ <header><div><h2>A. Marked-up paper</h2><p>The current look, tightened. Serif for anything said aloud, vermilion only for the live state and the one action.</p><p class="fonts">Newsreader (headline, questions) · IBM Plex Sans (UI) · IBM Plex Mono (numbers)</p></div><ul class="sw"><li><i style="background:var(--bg)"></i><b>background</b><code data-var="bg">#F6F4EF</code></li><li><i style="background:var(--surface)"></i><b>panel</b><code data-var="surface">#FFFDF9</code></li><li><i style="background:var(--line)"></i><b>rule</b><code data-var="line">#DDD7CA</code></li><li><i style="background:var(--text)"></i><b>text</b><code data-var="text">#16181D</code></li><li><i style="background:var(--muted)"></i><b>secondary</b><code data-var="muted">#575B64</code></li><li><i style="background:var(--accent)"></i><b>accent</b><code data-var="accent">#B8420C</code></li><li><i style="background:var(--good)"></i><b>strong</b><code data-var="good">#2A7046</code></li><li><i style="background:var(--bad)"></i><b>weak</b><code data-var="bad">#A93226</code></li><li><i style="background:var(--mark)"></i><b>highlight</b><code data-var="mark">#FBE5D8</code></li></ul></header>
+ <div class="hero">
+  <div class="pitch">
+   <h1>Be questioned on your own resume before the panel does it</h1>
+   <p class="lede">Mocklingo reads your PDF, picks the claims an interviewer would push on, and keeps asking until you can defend them.</p>
+   <p class="line">From your resume: <q><mark>Cut menu API latency by 62% using Redis caching</mark></q></p>
+   <p class="actions"><a class="btn" href="#a">Start a 7-minute round</a><a class="link" href="#a">See a sample report</a></p>
+  </div>
+  <div class="panel transcript">
+   <div class="bar-top"><span><i class="dot"></i>Technical round, project deep-dive</span><span class="num">04:12</span></div>
+   <div class="turn q"><span class="who">Interviewer</span><p>Why Redis and not an in-process LRU for the menu cache? You had one server.</p></div>
+   <div class="turn"><span class="who">You</span><p>We planned to add a second instance later, and I wanted the cache to survive a restart.</p></div>
+   <div class="turn q"><span class="who">Interviewer</span><p>Did you add the second instance? If a price changes, how long can a student see the old one?</p></div>
+   <p class="feedback"><b>Weak spot</b> You gave a future plan as the reason. Say what you measured with one instance.</p>
+  </div>
+ </div>
+ <div class="dash">
+  <div class="panel score"><span class="who">Last round</span><p class="big num">67<small>/100</small></p><p class="sub">Sunday, 18 minutes, 9 questions</p></div>
+  <div class="panel"><table><caption>Where you stand</caption><tr><th>Project depth</th><td class="bar"><span><em style="width:78%;background:var(--good)"></em></span></td><td class="num">78</td><td class="note">up 9</td></tr><tr><th>DBMS</th><td class="bar"><span><em style="width:64%;background:var(--text)"></em></span></td><td class="num">64</td><td class="note">up 3</td></tr><tr><th>Operating systems</th><td class="bar"><span><em style="width:41%;background:var(--bad)"></em></span></td><td class="num">41</td><td class="note">2 misses</td></tr></table></div>
+  <div class="panel next"><span class="who">Practise next</span><p>Cache invalidation, then deadlock conditions.</p><p class="sub">Campus drive in 12 days</p></div>
+ </div>
+</section>
+<section class="dir b" id="b">
+ <header><div><h2>B. Late-night practice</h2><p>Green-black like a lab board, chalk text, marigold accent. Ships with a matching light theme; use the switch.</p><p class="fonts">Bricolage Grotesque (headline) · Instrument Sans (UI) · Spline Sans Mono (numbers)</p><button class="theme" type="button" aria-pressed="false">Light theme</button></div><ul class="sw"><li><i style="background:var(--bg)"></i><b>background</b><code data-var="bg">#101714</code></li><li><i style="background:var(--surface)"></i><b>panel</b><code data-var="surface">#18221E</code></li><li><i style="background:var(--line)"></i><b>rule</b><code data-var="line">#2C3A34</code></li><li><i style="background:var(--text)"></i><b>text</b><code data-var="text">#EAF0E8</code></li><li><i style="background:var(--muted)"></i><b>secondary</b><code data-var="muted">#A3B3AA</code></li><li><i style="background:var(--accent)"></i><b>accent</b><code data-var="accent">#E9B44C</code></li><li><i style="background:var(--good)"></i><b>strong</b><code data-var="good">#86CB9C</code></li><li><i style="background:var(--bad)"></i><b>weak</b><code data-var="bad">#F09A8B</code></li><li><i style="background:var(--mark)"></i><b>highlight</b><code data-var="mark">#3B331A</code></li></ul></header>
+ <div class="hero">
+  <div class="pitch">
+   <h1>Be questioned on your own resume before the panel does it</h1>
+   <p class="lede">Mocklingo reads your PDF, picks the claims an interviewer would push on, and keeps asking until you can defend them.</p>
+   <p class="line">From your resume: <q><mark>Cut menu API latency by 62% using Redis caching</mark></q></p>
+   <p class="actions"><a class="btn" href="#b">Start a 7-minute round</a><a class="link" href="#b">See a sample report</a></p>
+  </div>
+  <div class="panel transcript">
+   <div class="bar-top"><span><i class="dot"></i>Technical round, project deep-dive</span><span class="num">04:12</span></div>
+   <div class="turn q"><span class="who">Interviewer</span><p>Why Redis and not an in-process LRU for the menu cache? You had one server.</p></div>
+   <div class="turn"><span class="who">You</span><p>We planned to add a second instance later, and I wanted the cache to survive a restart.</p></div>
+   <div class="turn q"><span class="who">Interviewer</span><p>Did you add the second instance? If a price changes, how long can a student see the old one?</p></div>
+   <p class="feedback"><b>Weak spot</b> You gave a future plan as the reason. Say what you measured with one instance.</p>
+  </div>
+ </div>
+ <div class="dash">
+  <div class="panel score"><span class="who">Last round</span><p class="big num">67<small>/100</small></p><p class="sub">Sunday, 18 minutes, 9 questions</p></div>
+  <div class="panel"><table><caption>Where you stand</caption><tr><th>Project depth</th><td class="bar"><span><em style="width:78%;background:var(--good)"></em></span></td><td class="num">78</td><td class="note">up 9</td></tr><tr><th>DBMS</th><td class="bar"><span><em style="width:64%;background:var(--text)"></em></span></td><td class="num">64</td><td class="note">up 3</td></tr><tr><th>Operating systems</th><td class="bar"><span><em style="width:41%;background:var(--bad)"></em></span></td><td class="num">41</td><td class="note">2 misses</td></tr></table></div>
+  <div class="panel next"><span class="who">Practise next</span><p>Cache invalidation, then deadlock conditions.</p><p class="sub">Campus drive in 12 days</p></div>
+ </div>
+</section>
+<section class="dir c" id="c">
+ <header><div><h2>C. Answer sheet</h2><p>White, black rules, heavy grotesque, a yellow highlighter on the resume line being questioned. Dense and exam-like.</p><p class="fonts">Archivo (headline, expanded) · Atkinson Hyperlegible (UI) · Red Hat Mono (numbers)</p></div><ul class="sw"><li><i style="background:var(--bg)"></i><b>background</b><code data-var="bg">#FFFFFF</code></li><li><i style="background:var(--surface)"></i><b>panel</b><code data-var="surface">#FFFFFF</code></li><li><i style="background:var(--line)"></i><b>rule</b><code data-var="line">#D4D4D0</code></li><li><i style="background:var(--text)"></i><b>text</b><code data-var="text">#0C0C0C</code></li><li><i style="background:var(--muted)"></i><b>secondary</b><code data-var="muted">#505050</code></li><li><i style="background:var(--accent)"></i><b>accent</b><code data-var="accent">#0C0C0C</code></li><li><i style="background:var(--good)"></i><b>strong</b><code data-var="good">#0B6B55</code></li><li><i style="background:var(--bad)"></i><b>weak</b><code data-var="bad">#B0261B</code></li><li><i style="background:var(--mark)"></i><b>highlight</b><code data-var="mark">#FFE55C</code></li></ul></header>
+ <div class="hero">
+  <div class="pitch">
+   <h1>Be questioned on your own resume before the panel does it</h1>
+   <p class="lede">Mocklingo reads your PDF, picks the claims an interviewer would push on, and keeps asking until you can defend them.</p>
+   <p class="line">From your resume: <q><mark>Cut menu API latency by 62% using Redis caching</mark></q></p>
+   <p class="actions"><a class="btn" href="#c">Start a 7-minute round</a><a class="link" href="#c">See a sample report</a></p>
+  </div>
+  <div class="panel transcript">
+   <div class="bar-top"><span><i class="dot"></i>Technical round, project deep-dive</span><span class="num">04:12</span></div>
+   <div class="turn q"><span class="who">Interviewer</span><p>Why Redis and not an in-process LRU for the menu cache? You had one server.</p></div>
+   <div class="turn"><span class="who">You</span><p>We planned to add a second instance later, and I wanted the cache to survive a restart.</p></div>
+   <div class="turn q"><span class="who">Interviewer</span><p>Did you add the second instance? If a price changes, how long can a student see the old one?</p></div>
+   <p class="feedback"><b>Weak spot</b> You gave a future plan as the reason. Say what you measured with one instance.</p>
+  </div>
+ </div>
+ <div class="dash">
+  <div class="panel score"><span class="who">Last round</span><p class="big num">67<small>/100</small></p><p class="sub">Sunday, 18 minutes, 9 questions</p></div>
+  <div class="panel"><table><caption>Where you stand</caption><tr><th>Project depth</th><td class="bar"><span><em style="width:78%;background:var(--good)"></em></span></td><td class="num">78</td><td class="note">up 9</td></tr><tr><th>DBMS</th><td class="bar"><span><em style="width:64%;background:var(--text)"></em></span></td><td class="num">64</td><td class="note">up 3</td></tr><tr><th>Operating systems</th><td class="bar"><span><em style="width:41%;background:var(--bad)"></em></span></td><td class="num">41</td><td class="note">2 misses</td></tr></table></div>
+  <div class="panel next"><span class="who">Practise next</span><p>Cache invalidation, then deadlock conditions.</p><p class="sub">Campus drive in 12 days</p></div>
+ </div>
+</section></main>
+<script>
+const L={'bg': '#EEF2EC', 'surface': '#FBFDF9', 'line': '#CDD8CE', 'text': '#122019', 'muted': '#4B5D53', 'accent': '#E9B44C', 'on': '#17130A', 'acc': '#7A5200', 'good': '#1F6B40', 'bad': '#A3321F', 'mark': '#F8E9C4'},t=document.querySelector('.theme'),s=document.getElementById('b');
+const dark=Object.fromEntries([...s.querySelectorAll('code')].map(c=>[c.dataset.var,c.textContent]));
+t.onclick=()=>{const on=s.classList.toggle('light');t.setAttribute('aria-pressed',on);t.textContent=on?'Dark theme':'Light theme';s.querySelectorAll('code').forEach(c=>c.textContent=(on?L:dark)[c.dataset.var])};
+</script></body></html>

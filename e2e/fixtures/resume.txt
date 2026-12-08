@@ -1,0 +1,29 @@
+Riya Sharma
+riya.sharma@example.com | +91 98765 43210 | linkedin.com/in/riyasharma | github.com/riyasharma
+
+SUMMARY
+Final-year computer science student focused on backend development with Node.js and PostgreSQL.
+
+EDUCATION
+B.Tech in Computer Science, Pune Institute of Technology, 2022 - 2026, CGPA 8.6
+
+SKILLS
+JavaScript, TypeScript, Node.js, Express, React, PostgreSQL, SQL, Git, Docker, REST APIs, Python
+
+PROJECTS
+Campus Food Ordering API
+- Built a REST API with Node.js, Express and PostgreSQL serving 1,200 students across 3 canteens
+- Reduced average order latency by 40% by adding indexes and caching menu queries
+- Wrote integration tests with Jest covering 85% of routes
+
+Library Seat Tracker
+- Built a React and TypeScript dashboard showing live seat availability for 300 seats
+- Deployed with Docker on a college server and handled 500 daily users
+
+EXPERIENCE
+Backend Intern, Acme Fintech, May 2025 - July 2025
+- Implemented 6 REST endpoints in Node.js for loan status tracking
+- Migrated 2 reports from raw SQL scripts to scheduled PostgreSQL views
+
+ACHIEVEMENTS
+Winner, college hackathon 2024 (team of 4)
